@@ -1,0 +1,16 @@
+name = "baby-companion-webhook"
+main = "src/index.ts"
+compatibility_date = "2026-01-15"
+compatibility_flags = ["nodejs_compat"]
+
+# KV namespace holds the last-N received events so you can inspect what
+# the watch emitted without tailing logs. Create with:
+#   wrangler kv:namespace create events
+# then replace id below with the one wrangler prints.
+[[kv_namespaces]]
+binding = "EVENTS_KV"
+id = "REPLACE_ME_WITH_KV_ID"
+
+# Optional: your secrets go here via `wrangler secret put WEBHOOK_BEARER`.
+# The bridge sends Authorization: Bearer <token>; this constant is what
+# we check against.
